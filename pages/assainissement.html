@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assainissement & Environnement | DW & CL Company</title>
+    
+    <style>
+        /* --- VARIABLES ET BASE --- */
+        :root {
+            --primary: #00C853; /* Vert Corporate */
+            --dark: #111111;
+            --text-gray: #555555;
+            --light-bg: #f8f8f8;
+            --white: #ffffff;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --container-max-width: 1280px;
+        }
+
+        /* Réinitialisation de base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--dark);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Container Centré */
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Style des Boutons CTA */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 9999px; /* rounded-full */
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: var(--shadow-md);
+            font-size: 0.875rem; /* text-sm */
+        }
+
+        .btn.btn-dark {
+            background-color: var(--dark);
+            color: var(--white);
+        }
+
+        .btn.btn-dark:hover {
+            background-color: #333333;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn.btn-primary {
+            background-color: var(--primary);
+            color: var(--dark);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn.btn-primary:hover {
+            background-color: #00A643;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        header a.logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #1a202c;
+            display: flex;
+            align-items: center;
+        }
+
+        header a.logo span {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        /* --- UTILS --- */
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+        .text-dark { color: var(--dark); }
+
+        /* --- ANIMATION REVEAL (JS) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            transition-delay: var(--delay, 0s);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            padding-top: 5rem;
+            padding-bottom: 8rem;
+            background-color: #f0f4f8;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .hero-section h1 {
+            font-size: 3rem; /* text-5xl */
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: #1a202c;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-section h1 {
+                font-size: 4rem; /* text-6xl */
+            }
+        }
+
+        .hero-section h1 span {
+            color: var(--primary);
+        }
+
+        .hero-section p.subtitle {
+            font-size: 1.25rem;
+            color: #4a5568;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* shadow-2xl */
+            border: 8px solid var(--white);
+        }
+
+        /* --- SECTION BENEFICES --- */
+        .benefits-section {
+            padding-top: 5rem;
+            padding-bottom: 7rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: #4a5568;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .benefits-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .benefit-card {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .benefit-card:hover {
+            box-shadow: var(--shadow-xl);
+        }
+
+        .benefit-card .icon {
+            font-size: 2.25rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+        }
+
+        .benefit-card p {
+            font-size: 0.875rem;
+            color: #4a5568;
+        }
+
+        /* --- SECTION DETAILS --- */
+        .details-section {
+            padding-top: 5rem;
+            padding-bottom: 7rem;
+            background-color: var(--white);
+        }
+
+        .details-section h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            color: #1a202c;
+            text-align: center;
+        }
+
+        .service-block {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .service-block {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .service-block:nth-child(even) .content {
+                order: 2;
+            }
+            .service-block:nth-child(even) .image {
+                order: 1;
+            }
+        }
+
+        .service-block h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .service-block p {
+            font-size: 1.125rem;
+            color: #4a5568;
+            margin-bottom: 1rem;
+        }
+
+        .service-block ul {
+            list-style: disc;
+            padding-left: 1.25rem;
+            color: #4a5568;
+            font-size: 0.875rem;
+        }
+        
+        .service-block ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .service-block .image img {
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* --- SECTION CTA FINAL --- */
+        .cta-section {
+            padding: 5rem 1rem;
+            background-color: var(--primary);
+        }
+
+        /* --- MODAL / FORM --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 24px;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+            background: var(--white);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 680px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+            padding: 24px;
+        }
+        .modal-header {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            margin-bottom: 12px;
+        }
+
+        .modal h3 { margin:0; font-size:1.25rem; }
+
+        .modal .close-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        .modal form { display:flex; flex-direction:column; gap:12px; }
+
+        .field { display:flex; flex-direction:column; gap:6px; }
+
+        .field input, .field textarea {
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #e6e6e6;
+            font-size: 1rem;
+        }
+
+        .modal .actions { display:flex; gap:12px; justify-content:flex-end; margin-top:6px; }
+
+        .sr-only { position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+
+        .cta-section .content {
+            max-width: 32rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark);
+            color: #a0a0a0;
+            padding: 2rem 0;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin-top: 0.25rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER SIMPLIFIÉ -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <span>🧼</span> DW & CL Company
+            </a>
+            <button id="openContactHeader" class="btn btn-dark" type="button" aria-haspopup="dialog">
+                Demander un Devis
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION SPECIFIQUE ASSAINISSEMENT -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                
+                <div class="content reveal" style="--delay: 0s;">
+                    <p class="subtitle font-medium text-primary">Notre Engagement : Zéro Risque</p>
+                    <h1>
+                        Maîtrise Complète de l'<span class="text-primary">Assainissement</span> et de l'Environnement
+                    </h1>
+                    <p class="subtitle">
+                        De la prévention à la maintenance curative, nous garantissons l'hygiène, la conformité et la durabilité de vos systèmes d'assainissement. Protégez votre investissement et l'environnement.
+                    </p>
+                            <a href="#services-details" class="btn btn-primary">
+                                Voir les Prestations Détaillées
+                            </a>
+                </div>
+
+                <div class="hero-image reveal" style="--delay: 0.2s;">
+                    <!-- [Image d'un professionnel inspectant un système de drainage propre] -->
+                    <img
+                        src="https://images.unsplash.com/photo-1549419137-97d8b51d8b67?auto=format&fit=crop&w=800&q=80"
+                        srcset="https://images.unsplash.com/photo-1549419137-97d8b51d8b67?auto=format&fit=crop&w=400&q=60 400w, https://images.unsplash.com/photo-1549419137-97d8b51d8b67?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1549419137-97d8b51d8b67?auto=format&fit=crop&w=1200&q=80 1200w"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        loading="lazy"
+                        alt="Professionnel inspectant un système de drainage"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION PRINCIPES ET BENEFICES -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Pourquoi l'Assainissement est Vital</h2>
+                <p>
+                    Un assainissement efficace est la fondation de la santé publique et de la préservation écologique. Nous intervenons sur quatre piliers essentiels.
+                </p>
+            </div>
+
+            <div class="benefits-grid">
+                
+                <!-- Benefice 1 -->
+                <div class="benefit-card reveal" style="--delay: 0s;">
+                    <div class="icon">🛡️</div>
+                    <h3>Santé et Salubrité</h3>
+                    <p>Élimination des agents pathogènes et prévention des maladies hydriques, assurant un environnement sain.</p>
+                </div>
+                
+                <!-- Benefice 2 -->
+                <div class="benefit-card reveal" style="--delay: 0.1s;">
+                    <div class="icon">🌿</div>
+                    <h3>Protection de l'Eau</h3>
+                    <p>Gestion des effluents pour éviter la pollution des nappes phréatiques et des cours d'eau.</p>
+                </div>
+
+                <!-- Benefice 3 -->
+                <div class="benefit-card reveal" style="--delay: 0.2s;">
+                    <div class="icon">⚙️</div>
+                    <h3>Durabilité des Infrastructures</h3>
+                    <p>Maintenance préventive pour éviter les obstructions, les dégâts matériels et les coûts de réparation majeurs.</p>
+                </div>
+                
+                <!-- Benefice 4 -->
+                <div class="benefit-card reveal" style="--delay: 0.3s;">
+                    <div class="icon">✅</div>
+                    <h3>Conformité Légale</h3>
+                    <p>Assurance que vos systèmes respectent toutes les normes environnementales et réglementations en vigueur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION SERVICES DÉTAILLÉS (Curage, Vidange, Maintenance) -->
+    <section id="services-details" class="details-section">
+        <div class="container">
+            <h2 class="reveal">Nos Prestations d'Assainissement</h2>
+            
+            <!-- Service Détaillé 1: Curage et Débouchage -->
+            <div class="service-block">
+                <div class="content reveal" style="--delay: 0s;">
+                    <p class="text-sm font-semibold uppercase text-primary">Phase 1</p>
+                    <h3>Curage Hydrodynamique & Débouchage</h3>
+                    <p>
+                        Nous utilisons la haute pression pour nettoyer intégralement les canalisations. Cette méthode non destructive élimine les boues, graisses, sables et autres obstructions, restaurant le débit optimal de votre réseau.
+                    </p>
+                    <ul>
+                        <li>Débouchage rapide 24/7.</li>
+                        <li>Nettoyage des collecteurs et des égouts.</li>
+                        <li>Inspection vidéo après curage.</li>
+                    </ul>
+                </div>
+                <div class="image reveal" style="--delay: 0.2s;">
+                    <!-- [Image d'un jet d'eau haute pression nettoyant un tuyau] -->
+                    <img
+                        src="https://images.unsplash.com/photo-1542601908-4100806443c5?auto=format&fit=crop&w=800&q=80"
+                        srcset="https://images.unsplash.com/photo-1542601908-4100806443c5?auto=format&fit=crop&w=400&q=60 400w, https://images.unsplash.com/photo-1542601908-4100806443c5?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1542601908-4100806443c5?auto=format&fit=crop&w=1200&q=80 1200w"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        loading="lazy"
+                        alt="Jet d'eau haute pression nettoyant une canalisation"
+                    >
+                </div>
+            </div>
+
+            <!-- Service Détaillé 2: Vidange des Fosses Septiques -->
+            <div class="service-block">
+                <div class="image reveal" style="--delay: 0s;">
+                    <!-- [Image d'un réservoir de vidange professionnel] -->
+                    <img
+                        src="https://images.unsplash.com/photo-1563851508269-e77038e1215b?auto=format&fit=crop&w=800&q=80"
+                        srcset="https://images.unsplash.com/photo-1563851508269-e77038e1215b?auto=format&fit=crop&w=400&q=60 400w, https://images.unsplash.com/photo-1563851508269-e77038e1215b?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1563851508269-e77038e1215b?auto=format&fit=crop&w=1200&q=80 1200w"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        loading="lazy"
+                        alt="Camion et équipement de vidange professionnel"
+                    >
+                </div>
+                <div class="content reveal" style="--delay: 0.2s;">
+                    <p class="text-sm font-semibold uppercase text-primary">Phase 2</p>
+                    <h3>Vidange et Maintenance des Installations</h3>
+                    <p>
+                        La vidange régulière de vos fosses septiques, bacs à graisses et stations de relevage est cruciale. Nous gérons l'extraction et le transport des matières avec traçabilité et respect environnemental strict.
+                    </p>
+                    <ul>
+                        <li>Vidange de fosses septiques toutes tailles.</li>
+                        <li>Dégraissage et entretien des bacs.</li>
+                        <li>Contrôle d'étanchéité et de bon fonctionnement.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION CTA FINAL -->
+    <section id="contact" class="cta-section">
+        <div class="content reveal">
+            <h2>Prêt à Sécuriser Votre Environnement ?</h2>
+            <p>
+                Contactez-nous pour une évaluation gratuite de vos besoins en assainissement et recevez un devis personnalisé sans engagement.
+            </p>
+            <button id="openContact" class="btn btn-dark" type="button" aria-haspopup="dialog">Demander Votre Consultation Gratuite</button>
+        </div>
+    </section>
+
+    <!-- MODAL: Contact / Consultation -->
+    <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h3 id="modalTitle">Demande de Consultation Gratuite</h3>
+                <button class="close-btn" id="closeModal" aria-label="Fermer la fenêtre">✕</button>
+            </div>
+            <form id="contactForm">
+                <p style="margin:0 0 6px; color:var(--text-gray);">Remplissez ce formulaire et nous vous contacterons sous 48h.</p>
+                <div class="field">
+                    <label for="fullname">Nom complet</label>
+                    <input id="fullname" name="fullname" type="text" placeholder="Votre nom" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="votre@email.com" required>
+                </div>
+                <div class="field">
+                    <label for="phone">Téléphone</label>
+                    <input id="phone" name="phone" type="tel" placeholder="+243 00 000 0000">
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Décrivez brièvement votre besoin" required></textarea>
+                </div>
+                <div class="actions">
+                    <button type="button" class="btn" id="cancelModal">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER SIMPLIFIÉ -->
+    <footer>
+        <div class="container">
+            <p>DW & CL Company | Expert en Assainissement & Services Essentiels.</p>
+            <p>&copy; 2025 Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT POUR L'ANIMATION REVEAL -->
+    <script>
+        // Logique d'animation d'apparition au scroll (Reveal)
+        // Code JavaScript inchangé par rapport à la version Tailwind pour conserver l'effet
+        const observerOptions = {
+            root: null,
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Arrêter d'observer après la première apparition
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Modal logic for contact form ---
+        const modalOverlay = document.getElementById('modalOverlay');
+        const openContact = document.getElementById('openContact');
+        const openContactHeader = document.getElementById('openContactHeader');
+        const closeModal = document.getElementById('closeModal');
+        const cancelModal = document.getElementById('cancelModal');
+        const contactForm = document.getElementById('contactForm');
+
+        const focusableSelector = 'a[href], button:not([disabled]), textarea, input, select';
+        let lastFocused = null;
+
+        function openModal() {
+            lastFocused = document.activeElement;
+            modalOverlay.classList.add('open');
+            modalOverlay.setAttribute('aria-hidden', 'false');
+            // Focus first input
+            const first = modalOverlay.querySelector('input, textarea, button');
+            if (first) first.focus();
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModalFn() {
+            modalOverlay.classList.remove('open');
+            modalOverlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (lastFocused) lastFocused.focus();
+        }
+
+        if (openContact) openContact.addEventListener('click', openModal);
+        if (openContactHeader) openContactHeader.addEventListener('click', openModal);
+        if (closeModal) closeModal.addEventListener('click', closeModalFn);
+        if (cancelModal) cancelModal.addEventListener('click', closeModalFn);
+
+        // Close when clicking outside modal
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModalFn();
+        });
+
+        // Close on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
+                closeModalFn();
+            }
+        });
+
+        // Simple submit handler: mock send and show confirmation
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // collect data (could send via fetch)
+            const data = {
+                fullname: contactForm.fullname.value,
+                email: contactForm.email.value,
+                phone: contactForm.phone.value,
+                message: contactForm.message.value
+            };
+            // Show simple feedback
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Envoi...';
+
+            // Mock async send
+            setTimeout(() => {
+                submitBtn.textContent = 'Envoyé ✓';
+                submitBtn.classList.remove('btn-primary');
+                submitBtn.classList.add('btn-dark');
+                // close modal after short delay
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Envoyer la demande';
+                    submitBtn.classList.remove('btn-dark');
+                    submitBtn.classList.add('btn-primary');
+                    contactForm.reset();
+                    closeModalFn();
+                }, 900);
+            }, 900);
+        });
+    </script>
+</body>
+</html>
